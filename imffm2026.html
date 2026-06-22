@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+
+<title>Ironman Frankfurt – Race Week & Carbo-Loading Plan</title>
+
+<style>
+
+:root {
+    color-scheme: light dark;
+
+    --bg: #ffffff;
+    --surface: #f6f8fa;
+    --surface-accent: #eef6ff;
+
+    --text: #1f2328;
+    --border: #d0d7de;
+
+    --primary: #005A9C;
+    --success: #107c10;
+    --warning: #b36b00;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #1b1b1b;
+        --surface: #252526;
+        --surface-accent: #2d333b;
+
+        --text: #f3f3f3;
+        --border: #444;
+
+        --primary: #4da3ff;
+        --success: #6ccb5f;
+        --warning: #ffbb55;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1 {
+    color: var(--primary);
+    font-size: clamp(2rem, 5vw, 4rem);
+    margin-bottom: 1rem;
+}
+
+h2 {
+    color: var(--primary);
+    margin-top: 2rem;
+}
+
+h3 {
+    color: var(--primary);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.info {
+    background: var(--surface-accent);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+    gap: 16px;
+}
+
+.kpi {
+    background: var(--surface-accent);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+}
+
+.kpi-label {
+    opacity: 0.8;
+    font-size: 0.9rem;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.badge {
+    display: inline-block;
+    margin: 5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--surface-accent);
+    border: 1px solid var(--border);
+}
+
+.good {
+    color: var(--success);
+    font-weight: bold;
+}
+
+.warning {
+    color: var(--warning);
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    margin-bottom: 24px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+td {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 12px;
+    vertical-align: top;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+footer {
+    margin-top: 48px;
+    text-align: center;
+    opacity: 0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🏊🚴🏃 Ironman Frankfurt – Carbo-Loading Plan</h1>
+
+<div class="card">
+
+    <h2>🎯 Zielwerte</h2>
+
+    <div class="kpi-grid">
+
+        <div class="kpi">
+            <div class="kpi-label">Körpergewicht</div>
+            <div class="kpi-value">85 kg</div>
+        </div>
+
+        <div class="kpi">
+            <div class="kpi-label">Donnerstag</div>
+            <div class="kpi-value">750 g</div>
+            KH
+        </div>
+
+        <div class="kpi">
+            <div class="kpi-label">Freitag</div>
+            <div class="kpi-value">800 g</div>
+            KH
+        </div>
+
+        <div class="kpi">
+            <div class="kpi-label">Samstag</div>
+            <div class="kpi-value">600 g</div>
+            KH
+        </div>
+
+        <div class="kpi">
+            <div class="kpi-label">Hydration</div>
+            <div class="kpi-value">3–4 L</div>
+            + Elektrolyte
+        </div>
+
+    </div>
+
+</div>
+
+<h2>💧 Hydration</h2>
+
+<div class="card">
+
+<h3>Tagesplan Trinken (Donnerstag – Samstag)</h3>
+
+<table>
+<tr>
+    <th>Zeitpunkt</th>
+    <th>Menge</th>
+    <th>Was</th>
+</tr>
+<tr>
+    <td>Morgens (aufstehen)</td>
+    <td>500 ml</td>
+    <td>Wasser – ab Freitag 1 × PH 1500 Tab darin auflösen (Do: nur Wasser)</td>
+</tr>
+<tr>
+    <td>Zu jeder Hauptmahlzeit (3×)</td>
+    <td>500 ml</td>
+    <td>Wasser (zusätzliche Tabs je nach Tagesplan)</td>
+</tr>
+<tr>
+    <td>Zwischen Mahlzeiten (3×)</td>
+    <td>250–300 ml</td>
+    <td>Wasser</td>
+</tr>
+<tr>
+    <td>Abends (vor dem Schlafen)</td>
+    <td>300 ml</td>
+    <td>Wasser</td>
+</tr>
+</table>
+
+<p>🎯 <strong>Ziel:</strong> Urinfarbe hell-gelb. Klar = überhydriert. Dunkelgelb = zu wenig.</p>
+<p>⚠️ Nicht auf einmal große Mengen trinken – gleichmäßig über den Tag verteilen.</p>
+
+</div>
+
+<h2>🧂 Natrium- & Elektrolyt-Loading (32–36 °C)</h2>
+
+<div class="info">
+
+<p>Bei erwarteten Temperaturen von 32–36 °C und einer Schweißrate von 1,5–2,5 L/h ist gezieltes Natrium-Loading entscheidend. Produkt: <strong>Precision Hydration PH 1500</strong> – pro Tablette (in 500 ml) 750 mg Na · 125 mg K · 24 mg Ca · 12 mg Mg.</p>
+
+<table>
+<tr>
+    <th>Tag</th>
+    <th>PH 1500 Tabs</th>
+    <th>Na aus Tabs</th>
+    <th>Umsetzung</th>
+</tr>
+<tr>
+    <td>Donnerstag</td>
+    <td>0 Tabs</td>
+    <td>0 mg</td>
+    <td>Kein Tab nötig. Salzbrezeln als Snack (~40 g / 1 Handvoll) und Mahlzeiten normal salzen.</td>
+</tr>
+<tr>
+    <td>Freitag</td>
+    <td>1 Tab</td>
+    <td>750 mg</td>
+    <td>Morgens in 500 ml Wasser. Mahlzeiten normal salzen.</td>
+</tr>
+<tr>
+    <td>Samstag</td>
+    <td>1 Tab</td>
+    <td>750 mg</td>
+    <td>Morgens in 500 ml Wasser. Mahlzeiten kräftig salzen – hier beginnt das eigentliche Pre-Load.</td>
+</tr>
+<tr>
+    <td>Sonntagmorgen</td>
+    <td>1 Tab</td>
+    <td>750 mg</td>
+    <td>1 Tab zum Frühstück in 500 ml Wasser (~3 h vor Start). Salz ins Frühstück.</td>
+</tr>
+</table>
+
+<p>💡 Jeder Tab ersetzt eine der täglichen 500-ml-Portionen aus dem Trinkplan. Tabs immer vollständig auflösen lassen.</p>
+<p>⚠️ Kein Tab auf nüchternen Magen ohne Essen in der Nähe – immer zu oder kurz vor einer Mahlzeit nehmen.</p>
+
+</div>
+
+<h2>✅ Bevorzugte Lebensmittel</h2>
+
+<div class="card">
+
+<span class="badge">Weißer Reis</span>
+<span class="badge">Sushi-Reis</span>
+<span class="badge">Kartoffeln</span>
+<span class="badge">Kartoffelpüree</span>
+<span class="badge">Helle Pasta</span>
+<span class="badge">Toast</span>
+<span class="badge">Bagels</span>
+<span class="badge">Reiswaffeln</span>
+<span class="badge">Honig</span>
+<span class="badge">Marmelade</span>
+<span class="badge">Apfelmus</span>
+<span class="badge">Banane</span>
+<span class="badge">Salzbrezeln</span>
+<span class="badge">Maltodextrin</span>
+
+</div>
+
+<h2>⚠️ Letzte 48 Stunden reduzieren</h2>
+
+<div class="card">
+
+<ul>
+    <li>Vollkornprodukte</li>
+    <li>Große Mengen Haferflocken</li>
+    <li>Nüsse</li>
+    <li>Rohkost</li>
+    <li>Pilze</li>
+    <li>Hülsenfrüchte</li>
+    <li>Stark fettige Speisen</li>
+</ul>
+
+</div>
+
+<h2>📅 Donnerstag (~750 g KH)</h2>
+
+<table>
+<tr>
+    <th>Mahlzeit</th>
+    <th>Lebensmittel</th>
+    <th>KH</th>
+</tr>
+
+<tr>
+    <td>Frühstück</td>
+    <td>150 g Overnight Oats (Haferflocken + Hafermilch), 2 Bananen, Honig, Zimt</td>
+    <td>175 g</td>
+</tr>
+
+<tr>
+    <td>🫐 Rote Beete Saft</td>
+    <td>250 ml morgens + 250 ml abends</td>
+    <td>38 g</td>
+</tr>
+
+<tr>
+    <td>Snack</td>
+    <td>Reiswaffeln, Marmelade, Apfelsaft (300 ml)</td>
+    <td>115 g</td>
+</tr>
+
+<tr>
+    <td>Mittag</td>
+    <td>200 g Reis (ungekocht), Hähnchen-Teriyaki (Sojasauce, Honig, Ingwer), Frühlingszwiebeln</td>
+    <td>170 g</td>
+</tr>
+
+<tr>
+    <td>Snack</td>
+    <td>Bagel, Banane, Honig</td>
+    <td>90 g</td>
+</tr>
+
+<tr>
+    <td>Abendessen</td>
+    <td>250 g Pasta all'Arrabbiata (Tomate, Knoblauch, Chili) + Hähnchen-Streifen, etwas Parmesan</td>
+    <td>195 g</td>
+</tr>
+
+</table>
+
+<h2>🚗 Freitag (Reisetag ~800 g KH)</h2>
+
+<table>
+
+<tr>
+    <th>Mahlzeit</th>
+    <th>Lebensmittel</th>
+    <th>KH</th>
+</tr>
+
+<tr>
+    <td>Frühstück</td>
+    <td>Toast, Marmelade, Bananen, Orangensaft</td>
+    <td>170 g</td>
+</tr>
+
+<tr>
+    <td>🫐 Rote Beete Saft</td>
+    <td>250 ml morgens + 250 ml abends</td>
+    <td>38 g</td>
+</tr>
+
+<tr>
+    <td>Box 1</td>
+    <td>3 Bagels + Honig</td>
+    <td>140 g</td>
+</tr>
+
+<tr>
+    <td>Box 2</td>
+    <td>4–5 Rice Cakes</td>
+    <td>130 g</td>
+</tr>
+
+<tr>
+    <td>Flüssig</td>
+    <td>2 × 60 g Maltodextrin</td>
+    <td>120 g</td>
+</tr>
+
+<tr>
+    <td>Abendessen</td>
+    <td>
+        200 g Reis (ungekocht)<br>
+        Hähnchenbrust, mariniert (Zitrone, Knoblauch, Oregano, Paprika, Salz)<br>
+        Leichte Tomaten-Basilikum-Sauce<br>
+        Kräftig salzen
+    </td>
+    <td>180 g</td>
+</tr>
+
+<tr>
+    <td>Snack</td>
+    <td>Salzbrezeln (~60 g / ca. 2 Handvoll) + Apfelmus (1 Glas, 200 g)</td>
+    <td>70 g</td>
+</tr>
+
+</table>
+
+<h2>🍙 Rice Cake Favoriten</h2>
+
+<table>
+
+<tr>
+    <th>Variante</th>
+    <th>Bewertung</th>
+    <th>Kommentar</th>
+</tr>
+
+<tr>
+    <td>🍎 Apfel-Zimt</td>
+    <td class="good">Optimal</td>
+    <td>Beste Mischung aus KH-Dichte und Verträglichkeit. Einzige Variante für die Rennwoche.</td>
+</tr>
+
+</table>
+
+<h2>🍝 Samstag (~600 g KH)</h2>
+
+<table>
+
+<tr>
+    <th>Mahlzeit</th>
+    <th>Lebensmittel</th>
+    <th>KH</th>
+</tr>
+
+<tr>
+    <td>Frühstück</td>
+    <td>
+        Hausgemachter Pfannkuchen + Apfelmus<br>
+        Frisch gepresster Orangensaft (0,4 L)<br>
+        ☕ 1 Kaffee<br>
+        <small>📍 Café Karin, Großer Hirschgraben 28</small>
+    </td>
+    <td>150 g</td>
+</tr>
+
+<tr>
+    <td>🫐 Rote Beete Saft</td>
+    <td>250 ml morgens + 250 ml abends</td>
+    <td>38 g</td>
+</tr>
+
+<tr>
+    <td>Mittag</td>
+    <td>
+        225 g helle Pasta (ungekocht)<br>
+        Tomatensauce mit Knoblauch und Basilikum<br>
+        kleine Portion Hähnchenbrust oder Thunfisch (aus der Dose)<br>
+        leicht salzen
+    </td>
+    <td>180 g</td>
+</tr>
+
+<tr>
+    <td>Nachmittag</td>
+    <td>Rice Cakes</td>
+    <td>80 g</td>
+</tr>
+
+<tr>
+    <td>Abendessen (17–18 Uhr)</td>
+    <td>
+        700–800 g Kartoffeln<br>
+        etwas Salz<br>
+        kleine Portion Fisch oder Hähnchen
+    </td>
+    <td>130 g</td>
+</tr>
+
+<tr>
+    <td>Später Snack</td>
+    <td>Apfelmus oder Reiswaffeln</td>
+    <td>30 g</td>
+</tr>
+
+</table>
+
+<h2>🏁 Sonntag (Race Morning)</h2>
+
+<div class="info">
+
+<h3>Ca. 3 Stunden vor dem Start</h3>
+
+<ul>
+    <li>80 g Overnight Oats</li>
+    <li>120 ml Wasser</li>
+    <li>120 ml Hafermilch</li>
+    <li>Etwas Honig</li>
+    <li>Zimt</li>
+    <li>Kurkuma</li>
+    <li>🍌 1 Banane</li>
+    <li>💧 1 × PH 1500 Tab in 500 ml Wasser</li>
+    <li>☕ 1 Kaffee</li>
+</ul>
+
+<p>
+Geschätzte KH-Menge: <strong>ca. 90–100 g</strong>
+</p>
+
+<hr>
+
+<h3>20 Minuten vor dem Start</h3>
+
+<ul>
+    <li>⚡ 1 × MNSTRY GEL 40</li>
+    <li>Ein paar Schluck Wasser</li>
+</ul>
+
+<p>
+Zusätzliche KH: <strong>ca. 40 g</strong>
+</p>
+
+<hr>
+
+<h3>Gesamt Race Morning</h3>
+
+<p>
+✅ Frühstück + Gel ≈ <strong>130–140 g KH</strong>
+</p>
+
+</div>
+
+<h2>💡 Wichtige Hinweise</h2>
+
+<div class="info">
+
+<ul>
+
+<li>🫐 <strong>Rote Beete Saft:</strong> Je 250 ml morgens und abends (Do–Sa). Enthält Nitrate, die die Sauerstoffeffizienz verbessern und die Ausdauerleistung steigern. +38 g KH/Tag einkalkuliert.</li>
+
+<li>Keine neuen Lebensmittel ausprobieren.</li>
+
+<li>Freitag und Samstag ausreichend salzen – Natrium v. a. am Samstag und Sonntagmorgen betonen (Pre-Load für Plasmavolumen). Richtwert ~3.000–4.000 mg/Tag aus Nahrung Do/Fr, am Sa etwas mehr. Sonntagmorgen-Tab ist der wichtigste Baustein bei Hitze.</li>
+
+<li>1–2 kg Gewichtszunahme durch Glykogen + Wasser sind normal.</li>
+
+<li>Kartoffeln am Samstagabend bewusst beibehalten, da bewährt.</li>
+
+<li>Rice Cakes eignen sich ideal für den Reisetag.</li>
+
+<li>Das Frühstück am Sonntag ist bewusst einfach, bekannt und magenfreundlich.</li>
+
+<li>Der Fokus liegt auf Umsetzung, nicht auf weiteren Optimierungen.</li>
+
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>🎯 Ziel am Sonntagmorgen</h2>
+
+<ul>
+    <li>Volle Glykogenspeicher</li>
+    <li>Kein Völlegefühl</li>
+    <li>Kein Magen-Darm-Risiko</li>
+    <li>Gut hydriert</li>
+    <li>Mental entspannt</li>
+    <li>Bereit für 3,8 km Swim → 180 km Bike → 42,2 km Run</li>
+</ul>
+
+</div>
+
+<h2>🛒 Produktreferenz</h2>
+
+<div class="card">
+
+<table>
+<tr>
+    <th>Begriff im Plan</th>
+    <th>Produkt</th>
+    <th>Packungsgröße</th>
+    <th>Bedarf Rennwoche</th>
+</tr>
+<tr>
+    <td>Salzbrezeln</td>
+    <td>ja! Mini Brezeln (REWE)</td>
+    <td>250 g</td>
+    <td>1 Packung (Do ~40 g + Fr ~60 g)</td>
+</tr>
+<tr>
+    <td>Rote Beete Saft</td>
+    <td>REWE Bio Rote Beete Saft</td>
+    <td>0,5 L</td>
+    <td>3 Flaschen (Do + Fr + Sa je 1 Flasche)</td>
+</tr>
+<tr>
+    <td>Elektrolyt-Tabs</td>
+    <td>Precision Hydration PH 1500</td>
+    <td>Tube à 10 Tabs</td>
+    <td>1 Tube (Fr 1 + Sa 1 + So 1 = 3 Tabs)</td>
+</tr>
+<tr>
+    <td>Pre-Race Gel</td>
+    <td>MNSTRY GEL 40</td>
+    <td>Einzelgel</td>
+    <td>1 Gel (20 min vor dem Start)</td>
+</tr>
+</table>
+
+</div>
+
+<footer>
+🏊 Ironman Frankfurt · Trust the Training · Execute the Plan · Enjoy the Day 🏃🚴
+</footer>
+
+</body>
+</html>
