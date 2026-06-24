@@ -4,645 +4,1222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f4631e">
+<title>IM Frankfurt 2026 · Carbo-Loading Board</title>
 
-<title>Ironman Frankfurt – Race Week & Carbo-Loading Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 
 <style>
-
 :root {
     color-scheme: light dark;
 
-    --bg: #ffffff;
-    --surface: #f6f8fa;
-    --surface-accent: #eef6ff;
+    --bg: #e9edf2;
+    --surface: #ffffff;
+    --surface-2: #f4f6f9;
+    --ink: #112334;
+    --muted: #586979;
+    --line: #d7dee6;
 
-    --text: #1f2328;
-    --border: #d0d7de;
+    --fuel: #f4631e;
+    --fuel-deep: #c2410c;
+    --fuel-text: #b23c0c;
+    --water: #0a73b8;
+    --water-text: #075e96;
+    --good: #0e7c4a;
+    --warn: #a8560a;
 
-    --primary: #005A9C;
-    --success: #107c10;
-    --warning: #b36b00;
+    --display: "Oswald", "Arial Narrow", sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+    --maxw: 1080px;
+    --r: 14px;
+    --pad: clamp(16px, 4vw, 28px);
 }
 
 @media (prefers-color-scheme: dark) {
     :root {
-        --bg: #1b1b1b;
-        --surface: #252526;
-        --surface-accent: #2d333b;
+        --bg: #0b1622;
+        --surface: #14222f;
+        --surface-2: #0f1b27;
+        --ink: #e9f1f8;
+        --muted: #93a4b5;
+        --line: #26384a;
 
-        --text: #f3f3f3;
-        --border: #444;
-
-        --primary: #4da3ff;
-        --success: #6ccb5f;
-        --warning: #ffbb55;
+        --fuel: #ff7a33;
+        --fuel-deep: #ff7a33;
+        --fuel-text: #ff9457;
+        --water: #3aa3e6;
+        --water-text: #7cc4f3;
+        --good: #3fbf85;
+        --warn: #e0a44a;
     }
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: "Segoe UI", Arial, sans-serif;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 32px 20px 80px;
+    font-family: var(--body);
+    margin: 0;
     background: var(--bg);
-    color: var(--text);
-    line-height: 1.6;
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
 }
 
-h1 {
-    color: var(--primary);
-    font-size: clamp(2rem, 5vw, 4rem);
-    margin-bottom: 1rem;
-}
+a { color: inherit; }
 
-h2 {
-    color: var(--primary);
-    margin-top: 2rem;
+/* ---------- Sticky top nav ---------- */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
 }
-
-h3 {
-    color: var(--primary);
-}
-
-.card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 24px;
-}
-
-.info {
-    background: var(--surface-accent);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 24px;
-}
-
-.kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+.topbar__inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 10px var(--pad);
+    display: flex;
+    align-items: center;
     gap: 16px;
+    justify-content: space-between;
 }
-
-.kpi {
-    background: var(--surface-accent);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 16px;
+.brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
 }
-
-.kpi-label {
-    opacity: 0.8;
-    font-size: 0.9rem;
+.brand__top {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
 }
-
-.kpi-value {
-    font-size: 2rem;
+.brand__name {
+    font-family: var(--display);
     font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
 }
-
-.badge {
-    display: inline-block;
-    margin: 5px;
+.daynav {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.daynav::-webkit-scrollbar { display: none; }
+.daynav a {
+    flex: 0 0 auto;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
     padding: 6px 12px;
     border-radius: 999px;
-    background: var(--surface-accent);
-    border: 1px solid var(--border);
-}
-
-.good {
-    color: var(--success);
-    font-weight: bold;
-}
-
-.warning {
-    color: var(--warning);
-    font-weight: bold;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 16px;
-    margin-bottom: 24px;
-    overflow: hidden;
-    border-radius: 12px;
-}
-
-th {
-    background: var(--primary);
-    color: white;
-    padding: 12px;
-    text-align: left;
-}
-
-td {
+    border: 1px solid var(--line);
+    color: var(--muted);
     background: var(--surface);
-    border: 1px solid var(--border);
-    padding: 12px;
-    vertical-align: top;
+    transition: color .2s, border-color .2s, background .2s;
+}
+.daynav a:hover { color: var(--ink); border-color: var(--muted); }
+.daynav a.is-active {
+    color: #fff;
+    background: var(--fuel);
+    border-color: var(--fuel);
+}
+@media (prefers-color-scheme: dark) {
+    .daynav a.is-active { color: #1a1206; }
 }
 
-ul {
-    padding-left: 20px;
+/* ---------- Layout ---------- */
+.wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 var(--pad) 96px;
 }
 
-li {
-    margin-bottom: 6px;
+.section { margin-top: clamp(40px, 8vw, 72px); }
+.section__head { margin-bottom: 20px; }
+.eyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fuel-text);
 }
+.eyebrow--water { color: var(--water-text); }
+.section__title {
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    margin: 4px 0 0;
+    line-height: 1.05;
+}
+.section__sub {
+    color: var(--muted);
+    margin: 8px 0 0;
+    max-width: 60ch;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    padding-top: clamp(36px, 8vw, 64px);
+}
+.hero__eyebrow {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.hero__title {
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(2.6rem, 9vw, 5.2rem);
+    line-height: 0.92;
+    margin: 12px 0 0;
+    letter-spacing: -0.01em;
+}
+.hero__title span { color: var(--fuel); }
+.hero__tag {
+    font-size: clamp(1rem, 2.4vw, 1.25rem);
+    color: var(--muted);
+    margin: 14px 0 0;
+    max-width: 40ch;
+}
+.hero__tag b { color: var(--ink); font-weight: 600; }
+
+/* Countdown strip = the thesis */
+.strip {
+    margin-top: clamp(28px, 5vw, 40px);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+@media (max-width: 720px) {
+    .strip { grid-template-columns: repeat(2, 1fr); }
+}
+.scard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 16px;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.scard:hover {
+    transform: translateY(-3px);
+    border-color: var(--fuel);
+    box-shadow: 0 10px 24px -16px rgba(0,0,0,.4);
+}
+.scard__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.tag {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+}
+.tag--race {
+    background: var(--fuel);
+    color: #fff;
+    border-color: var(--fuel);
+}
+@media (prefers-color-scheme: dark) { .tag--race { color: #1a1206; } }
+.scard__day {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+.scard__num {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 2.1rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+}
+.scard__num small {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: 4px;
+}
+.scard__rel {
+    font-family: var(--mono);
+    font-size: 0.74rem;
+    color: var(--fuel-text);
+    font-weight: 700;
+}
+.scard--race .scard__num { color: var(--fuel); }
+
+/* Fuel gauge = signature */
+.gauge {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    overflow: hidden;
+}
+.gauge__fill {
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--fuel), var(--fuel-deep));
+    transition: width 1s cubic-bezier(.2,.7,.2,1);
+}
+
+/* ---------- Day sections ---------- */
+.day {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    overflow: hidden;
+    scroll-margin-top: 84px;
+}
+.day__head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 16px 20px;
+    padding: var(--pad);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-2);
+}
+.day__meta { display: flex; flex-direction: column; gap: 6px; }
+.day__count { display: flex; align-items: center; gap: 10px; }
+.day__date {
+    font-family: var(--mono);
+    font-size: 0.76rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+}
+.day__title {
+    font-family: var(--display);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 5vw, 2.2rem);
+    margin: 0;
+    line-height: 1;
+}
+.day__target {
+    min-width: 190px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.target__nums {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    justify-content: flex-end;
+}
+.target__g {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.9rem;
+    line-height: 1;
+}
+.target__unit { font-size: 0.82rem; color: var(--muted); }
+.target__rel {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--fuel-text);
+}
+@media (max-width: 600px) {
+    .day__head { grid-template-columns: 1fr; }
+    .day__target { min-width: 0; }
+    .target__nums { justify-content: flex-start; }
+}
+
+/* Meals */
+.meals { list-style: none; margin: 0; padding: 4px var(--pad) 8px; }
+.meal {
+    display: grid;
+    grid-template-columns: 120px 1fr auto;
+    gap: 6px 18px;
+    align-items: start;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+}
+.meal:last-child { border-bottom: 0; }
+.meal__slot {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.86rem;
+    color: var(--ink);
+    padding-top: 2px;
+}
+.meal__food { color: var(--muted); }
+.meal__food b { color: var(--ink); font-weight: 600; }
+.meal__food .note {
+    display: block;
+    font-size: 0.82rem;
+    margin-top: 2px;
+    color: var(--muted);
+}
+.meal__kh {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--fuel-text);
+    white-space: nowrap;
+    text-align: right;
+}
+.meal__kh small { color: var(--muted); font-weight: 500; font-size: 0.72rem; }
+@media (max-width: 560px) {
+    .meal {
+        grid-template-columns: 1fr auto;
+    }
+    .meal__slot { grid-column: 1; }
+    .meal__kh { grid-column: 2; grid-row: 1; }
+    .meal__food { grid-column: 1 / -1; }
+}
+
+/* ---------- Generic cards / panels ---------- */
+.panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: var(--pad);
+}
+.panel--water { border-left: 4px solid var(--water); }
+.panel--fuel { border-left: 4px solid var(--fuel); }
+
+.rows { display: flex; flex-direction: column; }
+.row {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 6px 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+.row:first-child { padding-top: 0; }
+.row:last-child { border-bottom: 0; padding-bottom: 0; }
+.row__key {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.82rem;
+    letter-spacing: 0.03em;
+}
+.row__val { color: var(--muted); }
+.row__val .amt {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.92rem;
+}
+@media (max-width: 520px) {
+    .row { grid-template-columns: 1fr; gap: 2px; }
+}
+
+.callout {
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+}
+.callout--target {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+
+/* Electrolyte day cards */
+.eltrack {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 4px;
+}
+@media (max-width: 760px) { .eltrack { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 420px) { .eltrack { grid-template-columns: 1fr; } }
+.elcard {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.elcard--off { opacity: 0.72; }
+.elcard--key { border-color: var(--water); }
+.elcard__day {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+.elcard__tabs {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+}
+.elcard__na {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--water-text);
+    font-weight: 700;
+}
+.elcard__how { font-size: 0.84rem; color: var(--muted); }
+.product-note {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--water-text);
+    margin: 0 0 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* ---------- Two-col food lists ---------- */
+.foodgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+@media (max-width: 640px) { .foodgrid { grid-template-columns: 1fr; } }
+.foodcol__title {
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.95rem;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.foodcol--good .foodcol__title { color: var(--good); }
+.foodcol--cut .foodcol__title { color: var(--warn); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+    font-size: 0.86rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+}
+.foodcol--good .chip { border-color: color-mix(in srgb, var(--good) 40%, var(--line)); }
+.cutlist { list-style: none; margin: 0; padding: 0; }
+.cutlist li {
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    color: var(--muted);
+}
+.cutlist li:last-child { border-bottom: 0; }
+
+.bestcake {
+    margin-top: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--good);
+    border-radius: 10px;
+    padding: 12px 14px;
+}
+.bestcake b { font-weight: 600; }
+.pill-good {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--good);
+    border: 1px solid color-mix(in srgb, var(--good) 50%, var(--line));
+    border-radius: 999px;
+    padding: 3px 9px;
+    white-space: nowrap;
+}
+
+/* ---------- Race morning timeline ---------- */
+.race {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--fuel);
+    border-radius: var(--r);
+    padding: var(--pad);
+    scroll-margin-top: 84px;
+}
+.timeline { list-style: none; margin: 18px 0 0; padding: 0; position: relative; }
+.tline { padding: 0 0 22px 30px; position: relative; border-left: 2px solid var(--line); }
+.tline:last-child { border-left-color: transparent; padding-bottom: 0; }
+.tline::before {
+    content: "";
+    position: absolute;
+    left: -8px;
+    top: 2px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--fuel);
+    border: 3px solid var(--surface);
+}
+.tline__when {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: var(--fuel-text);
+    letter-spacing: 0.03em;
+}
+.tline__what { font-family: var(--display); font-weight: 600; text-transform: uppercase; margin: 2px 0 6px; }
+.tline ul { margin: 6px 0 0; padding-left: 18px; color: var(--muted); }
+.tline ul li { margin: 2px 0; }
+.tline__kh {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.88rem;
+    margin-top: 8px;
+}
+.race__total {
+    margin-top: 18px;
+    background: var(--fuel);
+    color: #fff;
+    border-radius: 12px;
+    padding: 14px 18px;
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+@media (prefers-color-scheme: dark) { .race__total { color: #1a1206; } }
+.race__total b { font-family: var(--mono); font-size: 1.3rem; }
+
+/* Goal checklist */
+.goals {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.goals li {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.goals .ck { color: var(--good); font-weight: 700; }
+.discipline {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.disc {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+}
+.disc span { font-family: var(--mono); font-size: 1.05rem; }
+.disc--swim { border-bottom: 3px solid var(--water); }
+.disc--bike { border-bottom: 3px solid var(--fuel); }
+.disc--run { border-bottom: 3px solid var(--warn); }
+
+/* Shopping */
+.shop { display: flex; flex-direction: column; }
+.shop__item {
+    display: grid;
+    grid-template-columns: 1.1fr 1.4fr auto;
+    gap: 6px 18px;
+    align-items: baseline;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+.shop__item:first-child { padding-top: 0; }
+.shop__item:last-child { border-bottom: 0; padding-bottom: 0; }
+.shop__name { font-family: var(--display); font-weight: 600; text-transform: uppercase; font-size: 0.86rem; }
+.shop__prod { color: var(--muted); }
+.shop__need { font-family: var(--mono); font-size: 0.82rem; color: var(--ink); text-align: right; white-space: nowrap; }
+@media (max-width: 600px) {
+    .shop__item { grid-template-columns: 1fr; }
+    .shop__need { text-align: left; color: var(--fuel-text); }
+}
+
+/* Notes */
+.notes { list-style: none; margin: 0; padding: 0; }
+.notes li {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 12px;
+}
+.notes li:last-child { border-bottom: 0; }
+.notes .ic { font-size: 1.1rem; line-height: 1.4; }
 
 footer {
-    margin-top: 48px;
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
     text-align: center;
-    opacity: 0.7;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
 }
 
+/* Reveal animation */
+.reveal { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.is-in { opacity: 1; transform: none; }
+
+:focus-visible { outline: 3px solid var(--fuel); outline-offset: 2px; border-radius: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .gauge__fill { transition: none; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .scard { transition: none; }
+}
 </style>
 </head>
 
 <body>
 
-<h1>🏊🚴🏃 Ironman Frankfurt – Carbo-Loading Plan</h1>
-
-<div class="card">
-
-    <h2>🎯 Zielwerte</h2>
-
-    <div class="kpi-grid">
-
-        <div class="kpi">
-            <div class="kpi-label">Körpergewicht</div>
-            <div class="kpi-value">85 kg</div>
+<header class="topbar">
+    <div class="topbar__inner">
+        <div class="brand">
+            <span class="brand__top">Ironman Frankfurt · 28.06.26</span>
+            <span class="brand__name">Carbo-Loading Board</span>
         </div>
-
-        <div class="kpi">
-            <div class="kpi-label">Donnerstag</div>
-            <div class="kpi-value">750 g</div>
-            KH
-        </div>
-
-        <div class="kpi">
-            <div class="kpi-label">Freitag</div>
-            <div class="kpi-value">800 g</div>
-            KH
-        </div>
-
-        <div class="kpi">
-            <div class="kpi-label">Samstag</div>
-            <div class="kpi-value">600 g</div>
-            KH
-        </div>
-
-        <div class="kpi">
-            <div class="kpi-label">Hydration</div>
-            <div class="kpi-value">3–4 L</div>
-            + Elektrolyte
-        </div>
-
+        <nav class="daynav" aria-label="Tage">
+            <a href="#do">Do</a>
+            <a href="#fr">Fr</a>
+            <a href="#sa">Sa</a>
+            <a href="#hydration">Wasser</a>
+            <a href="#elektrolyte">Salz</a>
+            <a href="#so">Race</a>
+        </nav>
     </div>
-
-</div>
-
-<h2>💧 Hydration</h2>
-
-<div class="card">
-
-<h3>Tagesplan Trinken (Donnerstag – Samstag)</h3>
-
-<table>
-<tr>
-    <th>Zeitpunkt</th>
-    <th>Menge</th>
-    <th>Was</th>
-</tr>
-<tr>
-    <td>Morgens (aufstehen)</td>
-    <td>500 ml</td>
-    <td>Wasser – ab Freitag 1 × PH 1500 Tab darin auflösen (Do: nur Wasser)</td>
-</tr>
-<tr>
-    <td>Zu jeder Hauptmahlzeit (3×)</td>
-    <td>500 ml</td>
-    <td>Wasser (zusätzliche Tabs je nach Tagesplan)</td>
-</tr>
-<tr>
-    <td>Zwischen Mahlzeiten (3×)</td>
-    <td>250–300 ml</td>
-    <td>Wasser</td>
-</tr>
-<tr>
-    <td>Abends (vor dem Schlafen)</td>
-    <td>300 ml</td>
-    <td>Wasser</td>
-</tr>
-</table>
-
-<p>🎯 <strong>Ziel:</strong> Urinfarbe hell-gelb. Klar = überhydriert. Dunkelgelb = zu wenig.</p>
-<p>⚠️ Nicht auf einmal große Mengen trinken – gleichmäßig über den Tag verteilen.</p>
-
-</div>
-
-<h2>🧂 Natrium- & Elektrolyt-Loading (32–36 °C)</h2>
-
-<div class="info">
-
-<p>Bei erwarteten Temperaturen von 32–36 °C und einer Schweißrate von 1,5–2,5 L/h ist gezieltes Natrium-Loading entscheidend. Produkt: <strong>Precision Hydration PH 1500</strong> – pro Tablette (in 500 ml) 750 mg Na · 125 mg K · 24 mg Ca · 12 mg Mg.</p>
-
-<table>
-<tr>
-    <th>Tag</th>
-    <th>PH 1500 Tabs</th>
-    <th>Na aus Tabs</th>
-    <th>Umsetzung</th>
-</tr>
-<tr>
-    <td>Donnerstag</td>
-    <td>0 Tabs</td>
-    <td>0 mg</td>
-    <td>Kein Tab nötig. Salzbrezeln als Snack (~40 g / 1 Handvoll) und Mahlzeiten normal salzen.</td>
-</tr>
-<tr>
-    <td>Freitag</td>
-    <td>1 Tab</td>
-    <td>750 mg</td>
-    <td>Morgens in 500 ml Wasser. Mahlzeiten normal salzen.</td>
-</tr>
-<tr>
-    <td>Samstag</td>
-    <td>1 Tab</td>
-    <td>750 mg</td>
-    <td>Morgens in 500 ml Wasser. Mahlzeiten kräftig salzen – hier beginnt das eigentliche Pre-Load.</td>
-</tr>
-<tr>
-    <td>Sonntagmorgen</td>
-    <td>1 Tab</td>
-    <td>750 mg</td>
-    <td>1 Tab zum Frühstück in 500 ml Wasser (~3 h vor Start). Salz ins Frühstück.</td>
-</tr>
-</table>
-
-<p>💡 Jeder Tab ersetzt eine der täglichen 500-ml-Portionen aus dem Trinkplan. Tabs immer vollständig auflösen lassen.</p>
-<p>⚠️ Kein Tab auf nüchternen Magen ohne Essen in der Nähe – immer zu oder kurz vor einer Mahlzeit nehmen.</p>
-
-</div>
-
-<h2>✅ Bevorzugte Lebensmittel</h2>
-
-<div class="card">
-
-<span class="badge">Weißer Reis</span>
-<span class="badge">Sushi-Reis</span>
-<span class="badge">Kartoffeln</span>
-<span class="badge">Kartoffelpüree</span>
-<span class="badge">Helle Pasta</span>
-<span class="badge">Toast</span>
-<span class="badge">Bagels</span>
-<span class="badge">Reiswaffeln</span>
-<span class="badge">Honig</span>
-<span class="badge">Marmelade</span>
-<span class="badge">Apfelmus</span>
-<span class="badge">Banane</span>
-<span class="badge">Salzbrezeln</span>
-<span class="badge">Maltodextrin</span>
-
-</div>
-
-<h2>⚠️ Letzte 48 Stunden reduzieren</h2>
-
-<div class="card">
-
-<ul>
-    <li>Vollkornprodukte</li>
-    <li>Große Mengen Haferflocken</li>
-    <li>Nüsse</li>
-    <li>Rohkost</li>
-    <li>Pilze</li>
-    <li>Hülsenfrüchte</li>
-    <li>Stark fettige Speisen</li>
-</ul>
-
-</div>
-
-<h2>📅 Donnerstag (~750 g KH)</h2>
-
-<table>
-<tr>
-    <th>Mahlzeit</th>
-    <th>Lebensmittel</th>
-    <th>KH</th>
-</tr>
-
-<tr>
-    <td>Frühstück</td>
-    <td>150 g Overnight Oats (Haferflocken + Hafermilch), 2 Bananen, Honig, Zimt</td>
-    <td>175 g</td>
-</tr>
-
-<tr>
-    <td>🫐 Rote Beete Saft</td>
-    <td>250 ml morgens + 250 ml abends</td>
-    <td>38 g</td>
-</tr>
-
-<tr>
-    <td>Snack</td>
-    <td>Reiswaffeln, Marmelade, Apfelsaft (300 ml)</td>
-    <td>115 g</td>
-</tr>
-
-<tr>
-    <td>Mittag</td>
-    <td>200 g Reis (ungekocht), Hähnchen-Teriyaki (Sojasauce, Honig, Ingwer), Frühlingszwiebeln</td>
-    <td>170 g</td>
-</tr>
-
-<tr>
-    <td>Snack</td>
-    <td>Bagel, Banane, Honig</td>
-    <td>90 g</td>
-</tr>
-
-<tr>
-    <td>Abendessen</td>
-    <td>250 g Pasta all'Arrabbiata (Tomate, Knoblauch, Chili) + Hähnchen-Streifen, etwas Parmesan</td>
-    <td>195 g</td>
-</tr>
-
-</table>
-
-<h2>🚗 Freitag (Reisetag ~800 g KH)</h2>
-
-<table>
-
-<tr>
-    <th>Mahlzeit</th>
-    <th>Lebensmittel</th>
-    <th>KH</th>
-</tr>
-
-<tr>
-    <td>Frühstück</td>
-    <td>Toast, Marmelade, Bananen, Orangensaft</td>
-    <td>170 g</td>
-</tr>
-
-<tr>
-    <td>🫐 Rote Beete Saft</td>
-    <td>250 ml morgens + 250 ml abends</td>
-    <td>38 g</td>
-</tr>
-
-<tr>
-    <td>Box 1</td>
-    <td>3 Bagels + Honig</td>
-    <td>140 g</td>
-</tr>
-
-<tr>
-    <td>Box 2</td>
-    <td>4–5 Rice Cakes</td>
-    <td>130 g</td>
-</tr>
-
-<tr>
-    <td>Flüssig</td>
-    <td>2 × 60 g Maltodextrin</td>
-    <td>120 g</td>
-</tr>
-
-<tr>
-    <td>Abendessen</td>
-    <td>
-        200 g Reis (ungekocht)<br>
-        Hähnchenbrust, mariniert (Zitrone, Knoblauch, Oregano, Paprika, Salz)<br>
-        Leichte Tomaten-Basilikum-Sauce<br>
-        Kräftig salzen
-    </td>
-    <td>180 g</td>
-</tr>
-
-<tr>
-    <td>Snack</td>
-    <td>Salzbrezeln (~60 g / ca. 2 Handvoll) + Apfelmus (1 Glas, 200 g)</td>
-    <td>70 g</td>
-</tr>
-
-</table>
-
-<h2>🍙 Rice Cake Favoriten</h2>
-
-<table>
-
-<tr>
-    <th>Variante</th>
-    <th>Bewertung</th>
-    <th>Kommentar</th>
-</tr>
-
-<tr>
-    <td>🍎 Apfel-Zimt</td>
-    <td class="good">Optimal</td>
-    <td>Beste Mischung aus KH-Dichte und Verträglichkeit. Einzige Variante für die Rennwoche.</td>
-</tr>
-
-</table>
-
-<h2>🍝 Samstag (~600 g KH)</h2>
-
-<table>
-
-<tr>
-    <th>Mahlzeit</th>
-    <th>Lebensmittel</th>
-    <th>KH</th>
-</tr>
-
-<tr>
-    <td>Frühstück</td>
-    <td>
-        Hausgemachter Pfannkuchen + Apfelmus<br>
-        Frisch gepresster Orangensaft (0,4 L)<br>
-        ☕ 1 Kaffee<br>
-        <small>📍 Café Karin, Großer Hirschgraben 28</small>
-    </td>
-    <td>150 g</td>
-</tr>
-
-<tr>
-    <td>🫐 Rote Beete Saft</td>
-    <td>250 ml morgens + 250 ml abends</td>
-    <td>38 g</td>
-</tr>
-
-<tr>
-    <td>Mittag</td>
-    <td>
-        225 g helle Pasta (ungekocht)<br>
-        Tomatensauce mit Knoblauch und Basilikum<br>
-        kleine Portion Hähnchenbrust oder Thunfisch (aus der Dose)<br>
-        leicht salzen
-    </td>
-    <td>180 g</td>
-</tr>
-
-<tr>
-    <td>Nachmittag</td>
-    <td>Rice Cakes</td>
-    <td>80 g</td>
-</tr>
-
-<tr>
-    <td>Abendessen (17–18 Uhr)</td>
-    <td>
-        700–800 g Kartoffeln<br>
-        etwas Salz<br>
-        kleine Portion Fisch oder Hähnchen
-    </td>
-    <td>130 g</td>
-</tr>
-
-<tr>
-    <td>Später Snack</td>
-    <td>Apfelmus oder Reiswaffeln</td>
-    <td>30 g</td>
-</tr>
-
-</table>
-
-<h2>🏁 Sonntag (Race Morning)</h2>
-
-<div class="info">
-
-<h3>Ca. 3 Stunden vor dem Start</h3>
-
-<ul>
-    <li>80 g Overnight Oats</li>
-    <li>120 ml Wasser</li>
-    <li>120 ml Hafermilch</li>
-    <li>Etwas Honig</li>
-    <li>Zimt</li>
-    <li>Kurkuma</li>
-    <li>🍌 1 Banane</li>
-    <li>💧 1 × PH 1500 Tab in 500 ml Wasser</li>
-    <li>☕ 1 Kaffee</li>
-</ul>
-
-<p>
-Geschätzte KH-Menge: <strong>ca. 90–100 g</strong>
-</p>
-
-<hr>
-
-<h3>20 Minuten vor dem Start</h3>
-
-<ul>
-    <li>⚡ 1 × MNSTRY GEL 40</li>
-    <li>Ein paar Schluck Wasser</li>
-</ul>
-
-<p>
-Zusätzliche KH: <strong>ca. 40 g</strong>
-</p>
-
-<hr>
-
-<h3>Gesamt Race Morning</h3>
-
-<p>
-✅ Frühstück + Gel ≈ <strong>130–140 g KH</strong>
-</p>
-
-</div>
-
-<h2>💡 Wichtige Hinweise</h2>
-
-<div class="info">
-
-<ul>
-
-<li>🫐 <strong>Rote Beete Saft:</strong> Je 250 ml morgens und abends (Do–Sa). Enthält Nitrate, die die Sauerstoffeffizienz verbessern und die Ausdauerleistung steigern. +38 g KH/Tag einkalkuliert.</li>
-
-<li>Keine neuen Lebensmittel ausprobieren.</li>
-
-<li>Freitag und Samstag ausreichend salzen – Natrium v. a. am Samstag und Sonntagmorgen betonen (Pre-Load für Plasmavolumen). Richtwert ~3.000–4.000 mg/Tag aus Nahrung Do/Fr, am Sa etwas mehr. Sonntagmorgen-Tab ist der wichtigste Baustein bei Hitze.</li>
-
-<li>1–2 kg Gewichtszunahme durch Glykogen + Wasser sind normal.</li>
-
-<li>Kartoffeln am Samstagabend bewusst beibehalten, da bewährt.</li>
-
-<li>Rice Cakes eignen sich ideal für den Reisetag.</li>
-
-<li>Das Frühstück am Sonntag ist bewusst einfach, bekannt und magenfreundlich.</li>
-
-<li>Der Fokus liegt auf Umsetzung, nicht auf weiteren Optimierungen.</li>
-
-</ul>
-
-</div>
-
-<div class="card">
-
-<h2>🎯 Ziel am Sonntagmorgen</h2>
-
-<ul>
-    <li>Volle Glykogenspeicher</li>
-    <li>Kein Völlegefühl</li>
-    <li>Kein Magen-Darm-Risiko</li>
-    <li>Gut hydriert</li>
-    <li>Mental entspannt</li>
-    <li>Bereit für 3,8 km Swim → 180 km Bike → 42,2 km Run</li>
-</ul>
-
-</div>
-
-<h2>🛒 Produktreferenz</h2>
-
-<div class="card">
-
-<table>
-<tr>
-    <th>Begriff im Plan</th>
-    <th>Produkt</th>
-    <th>Packungsgröße</th>
-    <th>Bedarf Rennwoche</th>
-</tr>
-<tr>
-    <td>Salzbrezeln</td>
-    <td>ja! Mini Brezeln (REWE)</td>
-    <td>250 g</td>
-    <td>1 Packung (Do ~40 g + Fr ~60 g)</td>
-</tr>
-<tr>
-    <td>Rote Beete Saft</td>
-    <td>REWE Bio Rote Beete Saft</td>
-    <td>0,5 L</td>
-    <td>3 Flaschen (Do + Fr + Sa je 1 Flasche)</td>
-</tr>
-<tr>
-    <td>Elektrolyt-Tabs</td>
-    <td>Precision Hydration PH 1500</td>
-    <td>Tube à 10 Tabs</td>
-    <td>1 Tube (Fr 1 + Sa 1 + So 1 = 3 Tabs)</td>
-</tr>
-<tr>
-    <td>Pre-Race Gel</td>
-    <td>MNSTRY GEL 40</td>
-    <td>Einzelgel</td>
-    <td>1 Gel (20 min vor dem Start)</td>
-</tr>
-</table>
-
-</div>
-
-<footer>
-🏊 Ironman Frankfurt · Trust the Training · Execute the Plan · Enjoy the Day 🏃🚴
-</footer>
+</header>
+
+<main class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+        <p class="hero__eyebrow">Race Week · So 28. Juni 2026 · 85 kg</p>
+        <h1 class="hero__title">Drei Tage laden.<br>Einen Tag <span>liefern.</span></h1>
+        <p class="hero__tag">Dein Fuelling-Board für die Rennwoche. Pro Tag ein klares KH-Ziel, sichtbar als Tankfüllung in <b>g/kg</b>. Tippe einen Tag an, um direkt dorthin zu springen.</p>
+
+        <div class="strip">
+            <a class="scard reveal" href="#do">
+                <div class="scard__row"><span class="tag">T‑3</span><span class="scard__day">Do</span></div>
+                <div class="scard__num">750<small>g</small></div>
+                <span class="scard__rel">8,8 g/kg · laden</span>
+                <div class="gauge"><div class="gauge__fill" data-pct="88%"></div></div>
+            </a>
+            <a class="scard reveal" href="#fr">
+                <div class="scard__row"><span class="tag">T‑2</span><span class="scard__day">Fr</span></div>
+                <div class="scard__num">800<small>g</small></div>
+                <span class="scard__rel">9,4 g/kg · Peak</span>
+                <div class="gauge"><div class="gauge__fill" data-pct="94%"></div></div>
+            </a>
+            <a class="scard reveal" href="#sa">
+                <div class="scard__row"><span class="tag">T‑1</span><span class="scard__day">Sa</span></div>
+                <div class="scard__num">600<small>g</small></div>
+                <span class="scard__rel">7,1 g/kg · Top-up</span>
+                <div class="gauge"><div class="gauge__fill" data-pct="71%"></div></div>
+            </a>
+            <a class="scard scard--race reveal" href="#so">
+                <div class="scard__row"><span class="tag tag--race">Race</span><span class="scard__day">So</span></div>
+                <div class="scard__num">135<small>g</small></div>
+                <span class="scard__rel">Frühstück + Gel</span>
+                <div class="gauge"><div class="gauge__fill" data-pct="100%"></div></div>
+            </a>
+        </div>
+    </section>
+
+    <!-- DONNERSTAG -->
+    <section class="section">
+        <article class="day reveal" id="do">
+            <div class="day__head">
+                <div class="day__meta">
+                    <div class="day__count"><span class="tag">T‑3</span><span class="day__date">Do · 25. Juni</span></div>
+                    <h2 class="day__title">Donnerstag</h2>
+                </div>
+                <div class="day__target">
+                    <div class="target__nums">
+                        <span class="target__g">750</span><span class="target__unit">g KH</span>
+                        <span class="target__rel">8,8 g/kg</span>
+                    </div>
+                    <div class="gauge"><div class="gauge__fill" data-pct="88%"></div></div>
+                </div>
+            </div>
+            <ul class="meals">
+                <li class="meal">
+                    <div class="meal__slot">Frühstück</div>
+                    <div class="meal__food"><b>70–80 g Overnight Oats</b> (Haferflocken + Hafermilch), 2 Bananen, Honig, Zimt + 1 Scheibe Toast mit Marmelade <span class="note">weniger Haferflocken = weniger Ballaststoffe</span></div>
+                    <div class="meal__kh">175<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Rote Beete</div>
+                    <div class="meal__food">🫐 250 ml morgens + 250 ml abends <span class="note">Nitrate für Sauerstoffeffizienz</span></div>
+                    <div class="meal__kh">38<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Snack</div>
+                    <div class="meal__food">Reiswaffeln, Marmelade, Apfelsaft (300 ml)</div>
+                    <div class="meal__kh">115<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Mittag</div>
+                    <div class="meal__food"><b>200 g Reis</b> (ungekocht), Hähnchen-Teriyaki (Sojasauce, Honig, Ingwer), Frühlingszwiebeln</div>
+                    <div class="meal__kh">170<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Snack</div>
+                    <div class="meal__food">Bagel, Banane, Honig</div>
+                    <div class="meal__kh">90<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Abendessen</div>
+                    <div class="meal__food"><b>250 g Pasta all'Arrabbiata</b> (Tomate, Knoblauch, Chili) + Hähnchen-Streifen, etwas Parmesan</div>
+                    <div class="meal__kh">195<small> g</small></div>
+                </li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- FREITAG -->
+    <section class="section">
+        <article class="day reveal" id="fr">
+            <div class="day__head">
+                <div class="day__meta">
+                    <div class="day__count"><span class="tag">T‑2</span><span class="day__date">Fr · 26. Juni · Reisetag</span></div>
+                    <h2 class="day__title">Freitag</h2>
+                </div>
+                <div class="day__target">
+                    <div class="target__nums">
+                        <span class="target__g">800</span><span class="target__unit">g KH</span>
+                        <span class="target__rel">9,4 g/kg</span>
+                    </div>
+                    <div class="gauge"><div class="gauge__fill" data-pct="94%"></div></div>
+                </div>
+            </div>
+            <ul class="meals">
+                <li class="meal">
+                    <div class="meal__slot">Frühstück</div>
+                    <div class="meal__food">4 Scheiben Toast, 3 EL Marmelade, 2 Bananen, 250 ml Orangensaft</div>
+                    <div class="meal__kh">170<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Rote Beete</div>
+                    <div class="meal__food">🫐 250 ml morgens + 250 ml abends</div>
+                    <div class="meal__kh">38<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Box 1</div>
+                    <div class="meal__food">3 Bagels + Honig <span class="note">Auto-Snack für die Fahrt</span></div>
+                    <div class="meal__kh">140<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Box 2</div>
+                    <div class="meal__food">4–5 Rice Cakes (Apfel-Zimt)</div>
+                    <div class="meal__kh">130<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Flüssig</div>
+                    <div class="meal__food">2 × 60 g Maltodextrin</div>
+                    <div class="meal__kh">120<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Abendessen</div>
+                    <div class="meal__food"><b>200 g Reis</b> (ungekocht), Hähnchenbrust mariniert (Zitrone, Knoblauch, Oregano, Paprika, Salz), leichte Tomaten-Basilikum-Sauce <span class="note">Kräftig salzen</span></div>
+                    <div class="meal__kh">180<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Snack</div>
+                    <div class="meal__food">Salzbrezeln (~60 g / ca. 2 Handvoll) + Apfelmus (1 Glas, 200 g)</div>
+                    <div class="meal__kh">70<small> g</small></div>
+                </li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- SAMSTAG -->
+    <section class="section">
+        <article class="day reveal" id="sa">
+            <div class="day__head">
+                <div class="day__meta">
+                    <div class="day__count"><span class="tag">T‑1</span><span class="day__date">Sa · 27. Juni</span></div>
+                    <h2 class="day__title">Samstag</h2>
+                </div>
+                <div class="day__target">
+                    <div class="target__nums">
+                        <span class="target__g">600</span><span class="target__unit">g KH</span>
+                        <span class="target__rel">7,1 g/kg</span>
+                    </div>
+                    <div class="gauge"><div class="gauge__fill" data-pct="71%"></div></div>
+                </div>
+            </div>
+            <ul class="meals">
+                <li class="meal">
+                    <div class="meal__slot">Frühstück</div>
+                    <div class="meal__food">Hausgemachter Pfannkuchen + Apfelmus, frisch gepresster Orangensaft (0,4 L), ☕ 1 Kaffee <span class="note">📍 Café Karin, Großer Hirschgraben 28</span></div>
+                    <div class="meal__kh">150<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Rote Beete</div>
+                    <div class="meal__food">🫐 250 ml morgens + 250 ml abends</div>
+                    <div class="meal__kh">38<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Mittag</div>
+                    <div class="meal__food"><b>225 g helle Pasta</b> (ungekocht), Tomatensauce mit Knoblauch und Basilikum, kleine Portion Hähnchenbrust oder Thunfisch (Dose) <span class="note">Leicht salzen</span></div>
+                    <div class="meal__kh">180<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Nachmittag</div>
+                    <div class="meal__food">Rice Cakes (Apfel-Zimt)</div>
+                    <div class="meal__kh">80<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Abendessen</div>
+                    <div class="meal__food"><b>550–650 g Kartoffeln</b> (gern halb als Püree), gekochte geschälte Möhren, etwas Apfelmus, etwas Salz, kleine Portion Fisch oder Hähnchen <span class="note">17–18 Uhr · bewährt, bewusst beibehalten</span></div>
+                    <div class="meal__kh">130<small> g</small></div>
+                </li>
+                <li class="meal">
+                    <div class="meal__slot">Später Snack</div>
+                    <div class="meal__food">Apfelmus oder Reiswaffeln</div>
+                    <div class="meal__kh">30<small> g</small></div>
+                </li>
+            </ul>
+        </article>
+    </section>
+
+    <!-- HYDRATION -->
+    <section class="section" id="hydration">
+        <div class="section__head">
+            <p class="eyebrow eyebrow--water">Flüssigkeit · Do–Sa</p>
+            <h2 class="section__title">Hydration</h2>
+            <p class="section__sub">3–4 L über den Tag verteilt – nicht große Mengen auf einmal.</p>
+        </div>
+        <div class="panel panel--water">
+            <div class="rows">
+                <div class="row">
+                    <div class="row__key">Morgens</div>
+                    <div class="row__val"><span class="amt">500 ml</span> · Wasser – ab Freitag 1 × PH 1500 Tab darin auflösen (Do: nur Wasser)</div>
+                </div>
+                <div class="row">
+                    <div class="row__key">Hauptmahlzeit · 3×</div>
+                    <div class="row__val"><span class="amt">500 ml</span> · Wasser (zusätzliche Tabs je nach Tagesplan)</div>
+                </div>
+                <div class="row">
+                    <div class="row__key">Zwischendurch · 3×</div>
+                    <div class="row__val"><span class="amt">250–300 ml</span> · Wasser</div>
+                </div>
+                <div class="row">
+                    <div class="row__key">Vor dem Schlafen</div>
+                    <div class="row__val"><span class="amt">300 ml</span> · Wasser</div>
+                </div>
+            </div>
+            <div class="callout callout--target">🎯 Urinfarbe hell-gelb anpeilen. Klar = überhydriert · dunkelgelb = zu wenig.</div>
+        </div>
+    </section>
+
+    <!-- ELEKTROLYTE -->
+    <section class="section" id="elektrolyte">
+        <div class="section__head">
+            <p class="eyebrow eyebrow--water">Natrium · 32–36 °C · Schweiß 1,5–2,5 L/h</p>
+            <h2 class="section__title">Elektrolyt-Loading</h2>
+            <p class="section__sub">Natrium lässt sich nicht über Tage speichern – der Fokus liegt auf <b>Samstag & Sonntagmorgen</b> (Plasmavolumen vor dem Start). Do/Fr genügt normales Salzen.</p>
+        </div>
+        <div class="panel panel--water">
+            <p class="product-note">Precision Hydration PH 1500 · pro Tab (in 500 ml): 750 mg Na · 125 mg K · 24 mg Ca · 12 mg Mg</p>
+            <div class="eltrack">
+                <div class="elcard elcard--off">
+                    <div class="elcard__day">Do · T‑3</div>
+                    <div class="elcard__tabs">0<span style="font-size:.8rem;color:var(--muted)"> Tabs</span></div>
+                    <div class="elcard__na">0 mg Na</div>
+                    <div class="elcard__how">Kein Tab nötig. Salzbrezeln (~40 g) + Mahlzeiten normal salzen.</div>
+                </div>
+                <div class="elcard">
+                    <div class="elcard__day">Fr · T‑2</div>
+                    <div class="elcard__tabs">1<span style="font-size:.8rem;color:var(--muted)"> Tab</span></div>
+                    <div class="elcard__na">750 mg Na</div>
+                    <div class="elcard__how">Morgens in 500 ml Wasser. Mahlzeiten normal salzen.</div>
+                </div>
+                <div class="elcard elcard--key">
+                    <div class="elcard__day">Sa · T‑1</div>
+                    <div class="elcard__tabs">1<span style="font-size:.8rem;color:var(--muted)"> Tab</span></div>
+                    <div class="elcard__na">750 mg Na</div>
+                    <div class="elcard__how">Morgens in 500 ml Wasser. Kräftig salzen – hier beginnt das Pre-Load.</div>
+                </div>
+                <div class="elcard elcard--key">
+                    <div class="elcard__day">So · Race</div>
+                    <div class="elcard__tabs">1<span style="font-size:.8rem;color:var(--muted)"> Tab</span></div>
+                    <div class="elcard__na">750 mg Na</div>
+                    <div class="elcard__how">Zum Frühstück in 500 ml Wasser (~3 h vor Start). Wichtigster Tab bei Hitze.</div>
+                </div>
+            </div>
+            <ul class="notes" style="margin-top:18px">
+                <li><span class="ic">💡</span><span>Jeder Tab ersetzt eine der täglichen 500-ml-Portionen aus dem Trinkplan. Immer vollständig auflösen lassen.</span></li>
+                <li><span class="ic">⚠️</span><span>Kein Tab auf nüchternen Magen – immer zu oder kurz vor einer Mahlzeit.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- LEBENSMITTEL -->
+    <section class="section">
+        <div class="section__head">
+            <p class="eyebrow">Auswahl</p>
+            <h2 class="section__title">Was auf den Teller</h2>
+        </div>
+        <div class="panel">
+            <div class="foodgrid">
+                <div class="foodcol foodcol--good">
+                    <h3 class="foodcol__title">✅ Bevorzugt</h3>
+                    <div class="chips">
+                        <span class="chip">Weißer Reis</span>
+                        <span class="chip">Sushi-Reis</span>
+                        <span class="chip">Kartoffeln</span>
+                        <span class="chip">Kartoffelpüree</span>
+                        <span class="chip">Helle Pasta</span>
+                        <span class="chip">Toast</span>
+                        <span class="chip">Bagels</span>
+                        <span class="chip">Reiswaffeln</span>
+                        <span class="chip">Honig</span>
+                        <span class="chip">Marmelade</span>
+                        <span class="chip">Apfelmus</span>
+                        <span class="chip">Banane</span>
+                        <span class="chip">Salzbrezeln</span>
+                        <span class="chip">Maltodextrin</span>
+                    </div>
+                </div>
+                <div class="foodcol foodcol--cut">
+                    <h3 class="foodcol__title">⚠️ Letzte 48 h reduzieren</h3>
+                    <ul class="cutlist">
+                        <li>Vollkornprodukte</li>
+                        <li>Große Mengen Haferflocken</li>
+                        <li>Nüsse</li>
+                        <li>Rohkost</li>
+                        <li>Pilze</li>
+                        <li>Hülsenfrüchte</li>
+                        <li>Stark fettige Speisen</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="bestcake">
+                <span class="pill-good">Rice Cake</span>
+                <span><b>Apfel-Zimt</b> – beste Mischung aus KH-Dichte und Verträglichkeit. Einzige Variante für die Rennwoche.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SONNTAG / RACE MORNING -->
+    <section class="section">
+        <div class="section__head">
+            <p class="eyebrow">Race Morning · So 28. Juni</p>
+            <h2 class="section__title">Liefertag</h2>
+            <p class="section__sub">Einfach, bekannt, magenfreundlich. Nichts Neues.</p>
+        </div>
+        <article class="race" id="so">
+            <ul class="timeline">
+                <li class="tline">
+                    <div class="tline__when">~3 h vor dem Start</div>
+                    <div class="tline__what">Frühstück</div>
+                    <ul>
+                        <li>80 g Overnight Oats · 120 ml Wasser · 120 ml Hafermilch</li>
+                        <li>Honig · Zimt · Kurkuma · 🍌 1 Banane</li>
+                        <li>💧 1 × PH 1500 Tab in 500 ml Wasser · ☕ 1 Kaffee</li>
+                    </ul>
+                    <div class="tline__kh">≈ 90–100 g KH</div>
+                </li>
+                <li class="tline">
+                    <div class="tline__when">20 min vor dem Start</div>
+                    <div class="tline__what">Pre-Race Gel</div>
+                    <ul>
+                        <li>⚡ 1 × MNSTRY GEL 40 · ein paar Schluck Wasser</li>
+                    </ul>
+                    <div class="tline__kh">+ 40 g KH</div>
+                </li>
+            </ul>
+            <div class="race__total"><span>Gesamt Race Morning</span><b>≈ 130–140 g</b></div>
+        </article>
+    </section>
+
+    <!-- ZIEL -->
+    <section class="section">
+        <div class="section__head">
+            <p class="eyebrow">Sonntagmorgen</p>
+            <h2 class="section__title">So fühlt sich „bereit" an</h2>
+        </div>
+        <div class="panel panel--fuel">
+            <ul class="goals">
+                <li><span class="ck">✓</span> Volle Glykogenspeicher</li>
+                <li><span class="ck">✓</span> Kein Völlegefühl</li>
+                <li><span class="ck">✓</span> Kein Magen-Darm-Risiko</li>
+                <li><span class="ck">✓</span> Gut hydriert</li>
+                <li><span class="ck">✓</span> Mental entspannt</li>
+            </ul>
+            <div class="discipline">
+                <span class="disc disc--swim">Swim <span>3,8 km</span></span>
+                <span class="disc disc--bike">Bike <span>180 km</span></span>
+                <span class="disc disc--run">Run <span>42,2 km</span></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- HINWEISE -->
+    <section class="section">
+        <div class="section__head">
+            <p class="eyebrow">Merksätze</p>
+            <h2 class="section__title">Wichtige Hinweise</h2>
+        </div>
+        <div class="panel">
+            <ul class="notes">
+                <li><span class="ic">🫐</span><span><b>Rote Beete Saft:</b> je 250 ml morgens und abends (Do–Sa). Nitrate verbessern die Sauerstoffeffizienz. +38 g KH/Tag bereits eingerechnet.</span></li>
+                <li><span class="ic">🚫</span><span>Keine neuen Lebensmittel ausprobieren.</span></li>
+                <li><span class="ic">🧂</span><span>Fr & Sa ausreichend salzen – Natrium v. a. Sa und So-Morgen betonen. Richtwert ~3.000–4.000 mg/Tag aus Nahrung Do/Fr, Sa etwas mehr.</span></li>
+                <li><span class="ic">⚖️</span><span>1–2 kg Gewichtszunahme durch Glykogen + Wasser sind normal.</span></li>
+                <li><span class="ic">🥔</span><span>Kartoffeln am Samstagabend bewusst beibehalten – bewährt.</span></li>
+                <li><span class="ic">🍙</span><span>Rice Cakes eignen sich ideal für den Reisetag.</span></li>
+                <li><span class="ic">🎯</span><span>Fokus liegt auf Umsetzung, nicht auf weiteren Optimierungen.</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- EINKAUF -->
+    <section class="section">
+        <div class="section__head">
+            <p class="eyebrow">Produktreferenz</p>
+            <h2 class="section__title">Einkaufsliste</h2>
+        </div>
+        <div class="panel shop">
+            <div class="shop__item">
+                <div class="shop__name">Salzbrezeln</div>
+                <div class="shop__prod">ja! Mini Brezeln (REWE) · 250 g</div>
+                <div class="shop__need">1 Packung · Do ~40 g + Fr ~60 g</div>
+            </div>
+            <div class="shop__item">
+                <div class="shop__name">Rote Beete Saft</div>
+                <div class="shop__prod">REWE Bio Rote Beete Saft · 0,5 L</div>
+                <div class="shop__need">3 Flaschen · Do + Fr + Sa</div>
+            </div>
+            <div class="shop__item">
+                <div class="shop__name">Elektrolyt-Tabs</div>
+                <div class="shop__prod">Precision Hydration PH 1500 · Tube à 10 Tabs</div>
+                <div class="shop__need">1 Tube · Fr 1 + Sa 1 + So 1 = 3 Tabs</div>
+            </div>
+            <div class="shop__item">
+                <div class="shop__name">Pre-Race Gel</div>
+                <div class="shop__prod">MNSTRY GEL 40 · Einzelgel</div>
+                <div class="shop__need">1 Gel · 20 min vor dem Start</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        🏊 SWIM · 🚴 BIKE · 🏃 RUN — TRUST THE TRAINING · EXECUTE THE PLAN · ENJOY THE DAY
+    </footer>
+
+</main>
+
+<script>
+(function () {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Fuel gauges fill on load
+    function fillGauges() {
+        document.querySelectorAll(".gauge__fill").forEach(function (el) {
+            el.style.width = el.dataset.pct || "0%";
+        });
+    }
+    if (reduce) { fillGauges(); }
+    else { requestAnimationFrame(function () { setTimeout(fillGauges, 120); }); }
+
+    // Scroll reveal
+    if (!reduce && "IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+    } else {
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+    }
+
+    // Scrollspy for day nav
+    var links = Array.prototype.slice.call(document.querySelectorAll(".daynav a"));
+    var map = {};
+    links.forEach(function (l) {
+        var id = l.getAttribute("href").slice(1);
+        var sec = document.getElementById(id);
+        if (sec) map[id] = l;
+    });
+    if ("IntersectionObserver" in window) {
+        var spy = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                if (e.isIntersecting) {
+                    links.forEach(function (l) { l.classList.remove("is-active"); });
+                    var active = map[e.target.id];
+                    if (active) active.classList.add("is-active");
+                }
+            });
+        }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+        Object.keys(map).forEach(function (id) {
+            spy.observe(document.getElementById(id));
+        });
+    }
+})();
+</script>
 
 </body>
 </html>
